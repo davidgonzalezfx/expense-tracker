@@ -244,15 +244,31 @@ export default function DashboardPage() {
                 </Button>
               </Link>
               
-              <Button className="w-full justify-start" variant="outline" disabled>
-                <Wallet className="mr-2 h-4 w-4" />
-                Manage Accounts
-                {stats && (
-                  <Badge variant="secondary" className="ml-auto">
-                    {stats.accountsCount}
-                  </Badge>
-                )}
-              </Button>
+              <Link href="/dashboard/accounts" className="block">
+                <Button className="w-full justify-start" variant="outline">
+                  <Wallet className="mr-2 h-4 w-4" />
+                  Manage Accounts
+                  {stats && (
+                    <Badge variant="secondary" className="ml-auto">
+                      {stats.accountsCount}
+                    </Badge>
+                  )}
+                </Button>
+              </Link>
+              
+              <Link href="/dashboard/categories" className="block">
+                <Button className="w-full justify-start" variant="outline">
+                  <PlusCircle className="mr-2 h-4 w-4" />
+                  Manage Categories
+                </Button>
+              </Link>
+              
+              <Link href="/dashboard/budgets" className="block">
+                <Button className="w-full justify-start" variant="outline">
+                  <TrendingUp className="mr-2 h-4 w-4" />
+                  Manage Budgets
+                </Button>
+              </Link>
             </CardContent>
           </Card>
 
