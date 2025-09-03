@@ -80,3 +80,12 @@ export async function getUserFromRequest(request: NextRequest): Promise<JWTPaylo
   if (!token) return null;
   return await verifyToken(token);
 }
+
+// API route authentication helper
+export async function verifyAuth(request: NextRequest): Promise<JWTPayload> {
+  const user = await getUserFromRequest(request);
+  if (!user) {
+    throw new Error('Unauthorized');
+  }
+  return user;
+}
